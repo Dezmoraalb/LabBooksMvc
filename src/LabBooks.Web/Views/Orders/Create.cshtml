@@ -1,0 +1,29 @@
+@model Order
+@{
+    ViewData["Title"] = "Оформлення замовлення";
+}
+
+<h1>Оформлення замовлення</h1>
+<p>Книга: <strong id="order-book-title">@Model.Book?.Title</strong>, ціна @Model.Book?.Price.ToString("0.00") грн,
+   у наявності <span id="order-stock">@Model.Book?.Stock</span> шт.</p>
+
+<form asp-action="Create" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2" id="form-errors"></div>
+    <input type="hidden" asp-for="BookId" />
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Quantity" class="form-label"></label>
+        <input asp-for="Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+    <button type="submit" id="confirm-btn" class="btn btn-success">Підтвердити</button>
+    <a asp-controller="Books" asp-action="Details" asp-route-id="@Model.BookId" class="btn btn-link">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

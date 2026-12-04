@@ -1,0 +1,36 @@
+@model Book
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-2" id="form-errors"></div>
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Isbn" class="form-label"></label>
+    <input asp-for="Isbn" class="form-control" placeholder="978-966-03-7241-2" />
+    <span asp-validation-for="Isbn" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="AuthorId" class="form-label"></label>
+    <select asp-for="AuthorId" asp-items="ViewBag.Authors" class="form-select">
+        <option value="0">— оберіть автора —</option>
+    </select>
+    <span asp-validation-for="AuthorId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Type" class="form-label"></label>
+    <select asp-for="Type" asp-items="Html.GetEnumSelectList<BookType>()" class="form-select"></select>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Stock" class="form-label"></label>
+        <input asp-for="Stock" class="form-control" />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+</div>

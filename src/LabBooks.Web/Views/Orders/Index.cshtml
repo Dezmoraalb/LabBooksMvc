@@ -1,0 +1,35 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "Замовлення";
+}
+
+<h1 class="mb-3">Замовлення</h1>
+
+@if (Model.Count == 0)
+{
+    <p id="empty-message" class="text-muted">Замовлень поки немає</p>
+}
+else
+{
+    <table class="table" id="orders-table">
+        <thead>
+            <tr><th>№</th><th>Книга</th><th>Покупець</th><th>Кількість</th><th>Дата</th><th></th></tr>
+        </thead>
+        <tbody>
+        @foreach (var order in Model)
+        {
+            <tr class="order-row" data-id="@order.Id">
+                <td>@order.Id</td>
+                <td class="order-book">@order.Book?.Title</td>
+                <td class="order-customer">@order.CustomerName</td>
+                <td class="order-quantity">@order.Quantity</td>
+                <td>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary edit-order" asp-action="Edit" asp-route-id="@order.Id">Змінити ім'я</a>
+                    <a class="btn btn-sm btn-outline-danger cancel-order" asp-action="Delete" asp-route-id="@order.Id">Скасувати</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

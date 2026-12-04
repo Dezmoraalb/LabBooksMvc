@@ -1,0 +1,16 @@
+@model Book
+@{
+    ViewData["Title"] = "Редагування книги";
+}
+
+<h1>Редагування книги</h1>
+<form asp-action="Edit" method="post" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+    <button type="submit" id="save-btn" class="btn btn-primary">Зберегти</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Скасувати</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

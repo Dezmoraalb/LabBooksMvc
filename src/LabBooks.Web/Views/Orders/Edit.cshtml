@@ -1,0 +1,23 @@
+@model Order
+@{
+    ViewData["Title"] = "Зміна замовлення";
+}
+
+<h1>Замовлення № @Model.Id</h1>
+<p>Книга: <strong>@Model.Book?.Title</strong>, кількість: @Model.Quantity</p>
+
+<form asp-action="Edit" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2" id="form-errors"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+    <button type="submit" id="save-btn" class="btn btn-primary">Зберегти</button>
+    <a asp-action="Index" class="btn btn-link">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,30 @@
+@model Book
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1 id="book-title">@Model.Title</h1>
+<dl class="row">
+    <dt class="col-sm-3">Автор</dt>
+    <dd class="col-sm-9">@Model.Author?.FullName</dd>
+    <dt class="col-sm-3">ISBN</dt>
+    <dd class="col-sm-9">@Model.Isbn</dd>
+    <dt class="col-sm-3">Тип</dt>
+    <dd class="col-sm-9">@(Model.Type == BookType.Fiction ? "Художня" : "Нехудожня")</dd>
+    <dt class="col-sm-3">Ціна</dt>
+    <dd class="col-sm-9" id="price">@Model.Price.ToString("0.00") грн</dd>
+    <dt class="col-sm-3">Залишок</dt>
+    <dd class="col-sm-9"><span id="stock">@Model.Stock</span> шт.</dd>
+</dl>
+
+@if (Model.InStock)
+{
+    <a class="btn btn-success" id="order-btn" asp-controller="Orders" asp-action="Create" asp-route-bookId="@Model.Id">Замовити</a>
+}
+else
+{
+    <span class="badge bg-secondary fs-6" id="out-of-stock">Немає в наявності</span>
+}
+<a class="btn btn-outline-primary" id="edit-btn" asp-action="Edit" asp-route-id="@Model.Id">Редагувати</a>
+<a class="btn btn-outline-danger" id="delete-btn" asp-action="Delete" asp-route-id="@Model.Id">Видалити</a>
+<a class="btn btn-link" asp-action="Index">До каталогу</a>

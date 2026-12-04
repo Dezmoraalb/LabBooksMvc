@@ -1,0 +1,12 @@
+@model Order
+@{
+    ViewData["Title"] = "Скасування замовлення";
+}
+
+<h1>Скасувати замовлення № @Model.Id?</h1>
+<p>Книга <strong>«@Model.Book?.Title»</strong>, покупець @Model.CustomerName, кількість @Model.Quantity.</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" id="confirm-cancel" class="btn btn-danger">Скасувати замовлення</button>
+    <a asp-action="Index" class="btn btn-link">Назад</a>
+</form>

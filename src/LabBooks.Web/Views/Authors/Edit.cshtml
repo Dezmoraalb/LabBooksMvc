@@ -1,0 +1,16 @@
+@model Author
+@{
+    ViewData["Title"] = "Редагування автора";
+}
+
+<h1>Редагування автора</h1>
+<form asp-action="Edit" method="post" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+    <button type="submit" id="save-btn" class="btn btn-primary">Зберегти</button>
+    <a asp-action="Index" class="btn btn-link">Скасувати</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

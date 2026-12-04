@@ -1,0 +1,12 @@
+@model Author
+@{
+    ViewData["Title"] = "Видалення автора";
+}
+
+<h1>Видалити автора?</h1>
+<p>Автор <strong>@Model.FullName</strong> буде видалений. Книг у каталозі: @Model.Books.Count.</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" id="confirm-delete" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-link">Скасувати</a>
+</form>
