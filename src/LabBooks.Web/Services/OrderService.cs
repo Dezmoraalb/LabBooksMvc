@@ -41,6 +41,9 @@ public class OrderService : IOrderService
         if (book.Stock == 0)
             return ServiceResult.Fail("Книги немає в наявності");
 
+        if (quantity > book.Stock)
+            return ServiceResult.Fail($"На складі лише {book.Stock} шт.");
+
         book.Stock -= quantity;
         _db.Orders.Add(new Order
         {
@@ -72,6 +75,11 @@ public class OrderService : IOrderService
         var order = await _db.Orders.FindAsync(id);
         if (order == null)
             return ServiceResult.Fail("Замовлення не знайдено");
+
+        // повертаємо книги на склад
+        var book = await _db.Books.FindAsync(order.BookId);
+        if (book != null)
+            book.Stock += order.Quantity;
 
         _db.Orders.Remove(order);
         await _db.SaveChangesAsync();

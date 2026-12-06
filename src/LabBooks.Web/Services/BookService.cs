@@ -88,6 +88,10 @@ public class BookService : IBookService
         if (!IsbnValidator.IsValid(book.Isbn))
             return "Некоректний ISBN: потрібно 13 цифр з правильною контрольною цифрою";
 
+        var isbn = IsbnValidator.Normalize(book.Isbn);
+        if (await _db.Books.AnyAsync(b => b.Isbn == isbn && b.Id != book.Id))
+            return "Книга з таким ISBN уже є в каталозі";
+
         if (!await _db.Authors.AnyAsync(a => a.Id == book.AuthorId))
             return "Обраного автора не існує";
 
