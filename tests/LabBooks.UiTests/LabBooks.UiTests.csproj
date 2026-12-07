@@ -16,6 +16,11 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
   </ItemGroup>
 
+  <!-- перед UI-тестами завжди збирається свіжа версія застосунку -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LabBooks.Web\LabBooks.Web.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
   <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>

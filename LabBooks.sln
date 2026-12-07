@@ -11,6 +11,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LabBooks.UnitTests", "tests\LabBooks.UnitTests\LabBooks.UnitTests.csproj", "{8A8FAF17-9F6C-4F56-9AC0-69354901EC14}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LabBooks.UiTests", "tests\LabBooks.UiTests\LabBooks.UiTests.csproj", "{FF3885EB-E766-4894-AF32-C5F0D21BD705}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +47,18 @@ Global
 		{8A8FAF17-9F6C-4F56-9AC0-69354901EC14}.Release|x64.Build.0 = Release|Any CPU
 		{8A8FAF17-9F6C-4F56-9AC0-69354901EC14}.Release|x86.ActiveCfg = Release|Any CPU
 		{8A8FAF17-9F6C-4F56-9AC0-69354901EC14}.Release|x86.Build.0 = Release|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Debug|x64.Build.0 = Debug|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Debug|x86.Build.0 = Debug|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Release|x64.ActiveCfg = Release|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Release|x64.Build.0 = Release|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Release|x86.ActiveCfg = Release|Any CPU
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -52,5 +66,6 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{76ACEC66-8FCB-4725-9F6C-C3A6A2F2C4C4} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{8A8FAF17-9F6C-4F56-9AC0-69354901EC14} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{FF3885EB-E766-4894-AF32-C5F0D21BD705} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal
