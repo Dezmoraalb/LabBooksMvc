@@ -15,6 +15,18 @@ public static class TestDb
         return new AppDbContext(options);
     }
 
+    // справжній SQLite у пам'яті: поводиться як база застосунку, на відміну від InMemory
+    public static AppDbContext CreateSqlite()
+    {
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseSqlite("Data Source=:memory:")
+            .Options;
+        var db = new AppDbContext(options);
+        db.Database.OpenConnection(); // база живе, поки відкрите з'єднання
+        db.Database.EnsureCreated();
+        return db;
+    }
+
     public static Author AddAuthor(AppDbContext db, string name = "Тарас Шевченко")
     {
         var author = new Author { FullName = name, Country = "Україна" };

@@ -57,6 +57,27 @@ public class BookServiceTests
         Assert.StartsWith(search, book.Title, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Theory]
+    [InlineData("кобзар")]
+    [InlineData("КОБЗАР")]
+    [InlineData("Кобзар")]
+    public async Task GetAllAsync_SqliteDatabase_SearchIgnoresCaseOfUkrainianTitle(string search)
+    {
+        // Arrange: та сама база, що й у застосунку (SQLite)
+        using var db = TestDb.CreateSqlite();
+        var author = TestDb.AddAuthor(db);
+        TestDb.AddBook(db, author, "Кобзар", "9789660372412");
+        TestDb.AddBook(db, author, "Clean Code", "9786177580149");
+        var service = new BookService(db);
+
+        // Act
+        var books = await service.GetAllAsync(search);
+
+        // Assert
+        var book = Assert.Single(books);
+        Assert.Equal("Кобзар", book.Title);
+    }
+
     [Fact]
     public async Task GetAllAsync_SearchWithoutMatches_ReturnsEmptyList()
     {

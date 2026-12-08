@@ -38,4 +38,18 @@ public class AuthorsControllerTests
         Assert.Equal("Index", redirect.ActionName);
         Assert.Equal("Автора видалено", controller.TempData["Message"]);
     }
+
+    [Fact]
+    public async Task DeleteConfirmed_ServiceFails_ShowsErrorOnAuthorsPage()
+    {
+        _authors.Setup(a => a.DeleteAsync(1))
+            .ReturnsAsync(ServiceResult.Fail("Автора не можна видалити, бо в каталозі є його книги"));
+        var controller = new AuthorsController(_authors.Object).WithTempData();
+
+        var result = await controller.DeleteConfirmed(1);
+
+        var redirect = Assert.IsType<RedirectToActionResult>(result);
+        Assert.Equal("Index", redirect.ActionName);
+        Assert.Equal("Автора не можна видалити, бо в каталозі є його книги", controller.TempData["Error"]);
+    }
 }

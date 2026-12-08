@@ -63,6 +63,21 @@ public class AuthorServiceTests
     }
 
     [Fact]
+    public async Task DeleteAsync_AuthorWithBooks_ReturnsErrorAndKeepsAuthor()
+    {
+        using var db = TestDb.Create();
+        var author = TestDb.AddAuthor(db);
+        TestDb.AddBook(db, author);
+        var service = new AuthorService(db);
+
+        var result = await service.DeleteAsync(author.Id);
+
+        Assert.False(result.Success);
+        Assert.Equal("Автора не можна видалити, бо в каталозі є його книги", result.Error);
+        Assert.Single(db.Authors);
+    }
+
+    [Fact]
     public async Task DeleteAsync_UnknownAuthor_ReturnsError()
     {
         using var db = TestDb.Create();
