@@ -20,13 +20,16 @@ public class BookService : IBookService
         if (type != null)
             query = query.Where(b => b.Type == type);
 
+        var books = await query.ToListAsync();
+
+        // шукаємо вже в пам'яті: у SQLite функція lower() змінює регістр лише латинських літер,
+        // тому запит до бази не знаходив «Кобзар» за словом «кобзар»
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var text = search.Trim().ToLower();
-            query = query.Where(b => b.Title.ToLower().Contains(text));
+            var text = search.Trim();
+            books = books.Where(b => b.Title.Contains(text, StringComparison.OrdinalIgnoreCase)).ToList();
         }
 
-        var books = await query.ToListAsync();
         return books.OrderBy(b => b.Title).ToList();
     }
 

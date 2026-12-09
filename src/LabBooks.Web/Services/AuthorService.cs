@@ -50,6 +50,9 @@ public class AuthorService : IAuthorService
         if (author == null)
             return ServiceResult.Fail("Автора не знайдено");
 
+        if (await _db.Books.AnyAsync(b => b.AuthorId == id))
+            return ServiceResult.Fail("Автора не можна видалити, бо в каталозі є його книги");
+
         _db.Authors.Remove(author);
         await _db.SaveChangesAsync();
         return ServiceResult.Ok();

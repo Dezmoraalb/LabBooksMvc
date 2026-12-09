@@ -26,6 +26,7 @@ public class Book
 
     [Display(Name = "Ціна, грн")]
     [Required(ErrorMessage = "Вкажіть ціну")]
+    [Range(0.01, 10000, ErrorMessage = "Ціна має бути від 0.01 до 10000 грн")]
     public decimal Price { get; set; }
 
     [Display(Name = "Залишок, шт.")]
